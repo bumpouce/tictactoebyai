@@ -36,3 +36,30 @@
     transform: rotate(360deg);
   }
 }
+
+.ttt-cell {
+  width: 64px;
+  height: 64px;
+  font-size: 2.5rem;
+  text-align: center;
+  vertical-align: middle;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  border: 2px solid #333;
+  margin: 2px;
+  cursor: pointer;
+  transition: background 0.2s;
+  box-sizing: border-box;
+}
+.ttt-cell--win {
+  background: #ffe066;
+}
+.ttt-cell--focus {
+  outline: 3px solid #007bff;
+  z-index: 1; 
+}
+.ttt-board-row {
+  display: flex;
+}

@@ -23,23 +23,28 @@ export default function Board({
       aria-label="Tic Tac Toe board"
       tabIndex={-1}
     >
-      {board.map((value, idx) => {
-        const { row, col } = getRowCol(idx);
-        return (
-          <Cell
-            key={idx}
-            value={value}
-            onClick={() => onCellClick(idx)}
-            isWinningCell={winningLine.includes(idx)}
-            isFocused={focusedIndex === idx}
-            row={row}
-            col={col}
-            ref={el => (cellRefs.current[idx] = el)}
-            onKeyDown={e => onCellKeyDown && onCellKeyDown(e, idx)}
-            role="gridcell"
-          />
-        );
-      })}
+      {[0, 1, 2].map(rowIdx => (
+        <div key={rowIdx} className="ttt-board-row" role="row">
+          {[0, 1, 2].map(colIdx => {
+            const idx = rowIdx * 3 + colIdx;
+            const value = board[idx];
+            return (
+              <Cell
+                key={idx}
+                value={value}
+                onClick={() => onCellClick(idx)}
+                isWinningCell={winningLine.includes(idx)}
+                isFocused={focusedIndex === idx}
+                row={rowIdx}
+                col={colIdx}
+                ref={el => (cellRefs.current[idx] = el)}
+                onKeyDown={e => onCellKeyDown && onCellKeyDown(e, idx)}
+                role="gridcell"
+              />
+            );
+          })}
+        </div>
+      ))}
     </div>
   );
 }
